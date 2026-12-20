@@ -1,7 +1,7 @@
 namespace collab_mention;
 
 import std;
-import .internal.core;
+import .internal.collab_mention_core;
 
 struct MentionSummary {
     ok:            bool = false,
@@ -23,7 +23,7 @@ fn resolve_mentions(text: const u8[:]) -> MentionSummary {
     while i < text.len {
         if text[i] == 64 && (i == 0 || text[i - 1] == 32) {
             var j = i + 1;
-            while j < text.len && core::is_ident(text[j]) { j += 1; }
+            while j < text.len && collab_mention_core::is_ident(text[j]) { j += 1; }
             if j > i + 1 { cnt += 1; }
             i = j;
         } else {
